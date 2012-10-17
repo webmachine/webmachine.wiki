@@ -4,7 +4,7 @@ For source code and "quick start" instructions, see the [[Webmachine GitHub Repo
 
 To keep an eye on the daily issues, discussions, and community happenings, join the [[Webmachine Mailing List|http://lists.therestfulway.com/mailman/listinfo/webmachine_lists.therestfulway.com]].
 
-## Docs
+## Pages
 
 * [[Overview]]
 * [[Quickstart]]
