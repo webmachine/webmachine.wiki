@@ -61,5 +61,5 @@ single function such as `to_html` to provide the most basic of stubs;
 when that function exists (or any other returned by
 `content_types_provided`) you can produce `200 OK` responses. After
 that, you can easily extend your application's Web behavior simply by
-filling in the other [[resource functions|Webmachine Resource]] as
+filling in the other [[resource functions|Resource Functions]] as
 desired.
