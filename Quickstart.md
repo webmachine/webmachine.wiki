@@ -31,7 +31,7 @@ Point your web browser at [[http://localhost:8000]] and take a look.
   `/tmp/mywebdemo/priv/dispatch.conf`; other frameworks refer to these
   as routes.
 
-* Change the [[resource's|Webmachine Resource]] behavior by modifying
+* Change the [[resource's|Resource Functions]] behavior by modifying
   `/tmp/mywebdemo/src/mywebdemo_resource.erl`
 
 * Check out the [[demo application|Demo]].
