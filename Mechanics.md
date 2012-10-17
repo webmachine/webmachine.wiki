@@ -26,13 +26,13 @@ resource is kicked off via its `init/1` function.
 
 The resource then flows through the decision core, which is
 effectively just running the request through the [[HTTP
-flowchart|Webmachine Diagram]]. At each decision point (diamond) in
+flowchart|Diagram]]. At each decision point (diamond) in
 the diagram, Webmachine will determine which path to follow. In some
 cases it can determine the path purely from the request data -- for
 instance, the path from decision C3 depends purely on whether the
 client sent an Accept header. In many cases, however, the decision is
 application-specific -- the path from B10 depends on the value the
-[[resource|Webmachine Resource]] module returns from
+[[resource|Resource Functions]] module returns from
 `allowed_methods`. Eventually the chosen path will terminate at one of
 the rectangles on the diagram. At that point Webmachine will send an
 appropriate HTTP response, with the headers and body dependent on the
@@ -41,10 +41,10 @@ functions.
 
 Most of the time you don't need to worry about this big diagram,
 though -- just define the [[resource
-functions|Webmachine Resource]] relevant to your app and Webmachine
+functions|Resource Functions]] relevant to your app and Webmachine
 will do the rest. A good understanding of this central mechanism in
 Webmachine is most useful when [[debugging your
-resources|Webmachine Debugging]].
+resources|Debugging]].
 
 From the way that Webmachine's decision core works, it follows that
 Webmachine's HTTP behavior is transactional. Each HTTP Request is
