@@ -16,10 +16,10 @@ the Web is well-behaved and well-structured.
 ## Dispatch
 
 When a request is initially received by Webmachine it is handled by
-the [[dispatcher|Webmachine Dispatching]]. If the dispatcher
+the [[dispatcher|Dispatching]]. If the dispatcher
 does not find a matching resource then it will immediately respond
 with a `404 Not Found`. If a match is found then a [[request data
-record|Webmachine Request]] is created and the matching
+record|Request Data API]] is created and the matching
 resource is kicked off via its `init/1` function.
 
 ## Decision Core
