@@ -11,7 +11,7 @@ and clean way to connect that to your application's behavior.
 ## Resources
 
 A Webmachine application is a set of resources, each of which is a set
-of [[functions|Webmachine Resource]] over the state of the
+of [[functions|Resource Functions]] over the state of the
 resource. We really mean functions here, not object-methods,
 infinite-server-loops, or any other such construction. This aspect of
 Webmachine is one of the reasons why Webmachine applications are
