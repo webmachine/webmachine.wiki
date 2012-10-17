@@ -32,12 +32,12 @@ will return "bar" inside the resource calls, and in any case
 =wrq:path_info(ReqData)= will return a =Dict= term with all the
 bindings, accessible via the dict standard library module. If there
 was a star =pathterm= in the =pathspec=, then =wrq:disp_path(ReqData)=
-in [[a resource|Webmachine Resource]] function will return the URI
+in [[a resource|Resource Functions]] function will return the URI
 portion that was matched by the star.
 
 The =guard= is an Erlang function of arity 1 (ie: =fun
 my_guard/1=) or a 2-tuple of the form ={module, function}= that refers
-to a function of arity 1. The guard function should accept a =[[ReqData|Webmachine Request]]=
+to a function of arity 1. The guard function should accept a =[[ReqData|Request Data API]]=
 object and return a boolean:
 'true' if the resource can be used for the request, 'false' otherwise.
 
