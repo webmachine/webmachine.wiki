@@ -1,7 +1,7 @@
 ## Referential Transparency
 
 Webmachine goes to great lengths to help your [[resource
-functions|Webmachine Resource]] be as referentially transparent
+functions|Resource Functions]] be as referentially transparent
 as possible. By "referentially transparent" we mean that given the
 same input `{ReqData, Context}` the function will return the same
 output `{Result, ReqData, Context}` and that side effects will be
@@ -10,7 +10,7 @@ insignificant from the point of view of Webmachine's execution.
 ## Benefits
 
 Since resource functions are generally referentially transparent, many
-things are easier -- testing, [[debugging|Webmachine Debugging]], and
+things are easier -- testing, [[debugging|Debugging]], and
 even static analysis and reasoning about your web application.
 
 ## Exceptions
@@ -25,7 +25,7 @@ stop you.
 
 ### Streamed Body
 
-The [[streamed body|Webmachine Streamed Body]] feature exists to allow
+The [[streamed body|Streamed Body]] feature exists to allow
 resources to consume or produce request/response bodies a hunk at a
 time without ever having the whole thing in memory. While the
 continuation-passing style used in the streaming API is friendly to
