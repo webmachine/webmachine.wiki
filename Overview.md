@@ -39,7 +39,7 @@ terms of the input and output to various functions.
 
 We believe that by giving Web developers a
 [[system|Mechanics]] with conventions that [[directly map
-to HTTP|Webmachine Diagram]] and REST, we help them to write and
+to HTTP|Diagram]] and REST, we help them to write and
 extend Web applications quickly while not dictating the shape of the
 rest of their application. The resulting applications are
 straightforward to examine and maintain, and have very easily
