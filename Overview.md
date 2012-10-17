@@ -38,7 +38,7 @@ terms of the input and output to various functions.
 ## HTTP Semantics
 
 We believe that by giving Web developers a
-[[system|Webmachine Mechanics]] with conventions that [[directly map
+[[system|Mechanics]] with conventions that [[directly map
 to HTTP|Webmachine Diagram]] and REST, we help them to write and
 extend Web applications quickly while not dictating the shape of the
 rest of their application. The resulting applications are
