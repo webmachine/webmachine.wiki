@@ -26,7 +26,7 @@ in the resource functions.
 
 Any atom =pathterms= that were used in a match will cause a binding in
 the =path_info= element of the request's
-=[[ReqData|Webmachine Request]]=. If there was a =foo=
+=[[ReqData|Request Data API]]=. If there was a =foo=
 atom that matched the token "bar", then =wrq:path_info(foo, ReqData)=
 will return "bar" inside the resource calls, and in any case
 =wrq:path_info(ReqData)= will return a =Dict= term with all the
