@@ -78,7 +78,7 @@ get_streamed_body({Hunk,Next},Acc) ->
 
 If you use this resource in place of the file
 `/tmp/mywebdemo/src/mywebdemo_resource.erl` in the
-[[quickstart|Webmachine Quickstart]] setup, you should then be able to
+[[quickstart|Quickstart]] setup, you should then be able to
 issue `curl -d '1234567890' http://127.0.0.1:8000/` on the command
 line and the `io:format` calls will show you what is going on.
 
