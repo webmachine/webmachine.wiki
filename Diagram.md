@@ -8,6 +8,6 @@ collaboration between Alan Dean and Justin Sheehy.
 A copy of version 3 is found in the Webmachine source tree for
 convenience.
 
-<a href="../images/http-headers-status-v3.png">
+<a href="images/http-headers-status-v3.png">
    [[/images/http-headers-status-v3.png|width=550px|align=center]]
 </a>
