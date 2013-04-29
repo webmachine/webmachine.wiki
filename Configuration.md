@@ -54,11 +54,11 @@ default is `false`.
 ### Dispatch groups
 
 As fo `1.10.0` it is possible to create dispatch groups in order to
-run multiple Webmachine instances within a single Erlang application.
-Each dispatch group has a separate configuration and a distinct set
-of dispatch rules. Each group must have a distinct name that is used to
-map to its set of dispatch rules. This name is specified by
-`dispatch_group` in the configuration.
+run multiple instances of `mochiweb` within a single Webmachine
+application.  Each dispatch group has a separate configuration and a
+distinct set of dispatch rules. Each group must have a distinct name
+that is used to map to its set of dispatch rules. This name is
+specified by `dispatch_group` in the configuration.
 
 *e.g.*
 ```
