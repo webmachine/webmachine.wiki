@@ -36,9 +36,15 @@ The integer parameter to `wrq:stream_req_body/2` indicates the maximum
 size in bytes of any hunk from the resulting `StreamBody`.
 
 When a resource provides a body to be sent in the response, it should
-use `wrq:set_resp_body/2`. The parameter to this function may be
+use `wrq:set_resp_body/2`. The first parameter to this function may be
 either an `iolist`, representing the entire body, or else a pair of
 the form `{stream, StreamBody}`.
+
+As of `1.10.0`, the first parameter to `wrq:set_resp_body/2` may also
+be `{{known_length_stream, ResourceLength, StreamBody}`.  The purpose
+of ths form is to avoid buffering the entire content of a large
+response in memory when not using `multipart/mixed` or some other
+chunked format.
 
 An example may make the usage of this API clearer. A complete and
 working resource module using this API in both directions:

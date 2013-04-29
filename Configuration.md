@@ -19,13 +19,68 @@ string and the port number must be a valid integer.
 
 ### SSL
 
-### TCP options
+SSL can be enabled for a Webmachine instance by including an `ssl` tuple in the
+configuration. The configuration should specify a `certfile` and a `keyfile` to be
+be used.
 
-nodelay
+```
+{ssl, [
+          {certfile, "./etc/cert.pem"},
+          {keyfile, "./etc/key.pem"}
+      ]},
+```
+
+### Socket options
+
+There are some optional options that may be specified in the
+configuration that are passed through to the web server to set ceratin
+socket options.
+
+The change the default size of the queue of pending connections, the
+`backlog` option may be set. The default value is 128.
+
+```
+{backlog, 256},
+```
+
+The `nodelay` option may also be specified.  If this option is set to
+true then the `TCP_NODELAY` option is turned on for the socket. The
+default is `false`.
+
+```
+{nodelay, true},
+```
 
 ### Dispatch groups
 
+As fo `1.10.0` it is possible to create dispatch groups in order to
+run multiple Webmachine instances within a single Erlang application.
+Each dispatch group has a separate configuration and a distinct set
+of dispatch rules. Each group must have a distinct name that is used to
+map to its set of dispatch rules. This name is specified by
+`dispatch_group` in the configuration.
+
+*e.g.*
+```
+{dispatch_group, public_interface},
+```
+
+More information on dispatch rules is available [[here|Dispatching]].
+
 ### Error handler
+
+Webmachine includes a default error handler module,
+`webmachine_error_handler`, but users may also implement their own. An
+error handler must implement the `render_error/3`
+function. `webmachine_error_handler.erl` can serve as a useful guide
+for users wanting to implement a custom error handler.
+
+To enable a custom error handler specify the module as the value for the
+`error_handler` key in the configuration.
+
+```
+{error_handler, my_error_handler_mod},
+```
 
 ### URL rewriting
 
@@ -43,16 +98,27 @@ The rules module can be specified in the configuration as follows:
 
 ### Resource module option
 
-    [{dispatch, riak_cs_web:object_api_dispatch_table()},
-     {name, object_web},
-     {dispatch_group, object_web},
-     {ip, proplists:get_value(cs_ip, Options)},
-     {port, proplists:get_value(cs_port, Options)},
-     {nodelay, true},
-     {rewrite_module, riak_cs_s3_rewrite},
-     {error_handler, riak_cs_wm_error_handler},
-     {resource_module_option, submodule}] ++
-        maybe_add_ssl_opts(proplists:get_value(ssl, Options)).
+When logging, Webmachine uses the value of the `resource_module`
+metadata to indicate which resource the log output pertains to. The
+value is normally the module associated with the dispatch rule for the
+resource. This option allows the value of that metadata to be set
+instead to the value of a two-tuple specified in the `ModOpts` list of
+the dispatch rule.
+
+For example, take the case where the Webmachine resource modules
+duplicate a lot of code in implementing the required callbacks to
+service requests. In order to reduce code duplication much of the
+common code is consolidated in a single module and that common module
+is specified as the resource module in all dispatch rules. This would
+normally cause all log output to appear to come from a single
+module. To avoid this, the `ModOpts` for each dispatch rule includes a
+`submodule` entry whose value is the module that implements the
+resource specialization code and the following option is included in
+the Webmachine configuration:
+
+```
+{resource_module_option, submodule},
+```
 
 ## Creating the supervisor spec
 
