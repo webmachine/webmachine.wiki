@@ -1,5 +1,8 @@
 ## Overview
 
+The information on this page only applies to version 1.10.0 or greater
+of Webmachine.
+
 Logging in Webmachine is accomplished by an event manager process that
 generates event messages that may be handled by any registered event
 handler.
