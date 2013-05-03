@@ -20,7 +20,7 @@ Logs all webmachine access events.
 
 An example log entry is:
 
-```
+```text
 127.0.0.1 - - [18/Dec/2012:22:29:35 -0700] "GET /riak HTTP/1.1" 200 2 "" "curl/7.24.0 (x86_64-apple-darwin12.0) libcurl/7.24.0 OpenSSL/0.9.8r zlib/1.2.5"
 ```
 
@@ -44,7 +44,7 @@ Logs performance information about all webmachine access events.
 
 An example log entry is:
 
-```
+```text
 127.0.0.1 -  [18/Dec/2012:22:29:35 -0700] "GET /riak HTTP/1.1" 200 2 riak_kv_wm_buckets 647 6
 ```
 
@@ -67,11 +67,13 @@ The fields of performance log entries are as follows:
 Adding a section like the following to the `app.config` file enables
 Webmachine logging when the application starts.
 
-```
+```erlang
 {webmachine, [
-              {log_handlers, [{webmachine_log_handler, ["log"]},
-              {webmachine_perf_log_handler, ["log"]}]}
-              ]},
+    {log_handlers, [
+        {webmachine_log_handler, ["log"]},
+        {webmachine_perf_log_handler, ["log"]}
+    ]}
+]},
 ```
 
 ## Dynamically adding or removing log handlers
