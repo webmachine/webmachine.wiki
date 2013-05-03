@@ -46,8 +46,36 @@ of ths form is to avoid buffering the entire content of a large
 response in memory when not using `multipart/mixed` or some other
 chunked format.
 
-An example may make the usage of this API clearer. A complete and
-working resource module using this API in both directions:
+Some examples may make the usage of this API clearer. 
+
+A simple one way resource which generates string of a specified length, composed entirely of the letter $a:
+
+```erlang
+-module(dummy_string_resource). 
+-export([init/1, to_html/2]).
+
+ -include_lib("webmachine/include/webmachine.hrl").
+
+init(Config)->
+    {ok, Config}.
+
+send_streamed_body(Remaining) ->
+    PacketSize=1024,
+    case Remaining of
+        Partial when Partial =< PacketSize ->
+            {string:chars($a,Partial),done};
+        Full ->
+            {string:chars($a,Full), fun() -> send_streamed_body(Remaining - PacketSize) end}
+    end.
+
+to_html(ReqData,State)->
+    PathInfo = wrq:path_info(ReqData),
+    {ok,SizeString} = dict:find(size,PathInfo),
+    {Size,[]} = string:to_integer(SizeString),
+    {{halt,200}, wrq:set_resp_body({stream,send_streamed_body(Size)},ReqData), State}.
+```
+
+And a complete and working resource module using this API in both directions:
 
 ```erlang
 -module(mywebdemo_resource).
