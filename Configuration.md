@@ -5,7 +5,7 @@ should help.
 
 ## Configuration Options
 
-### IP address adnd port number
+### IP address and port number
 
 The Webmachine instance accepts connections on the IP address
 specified by the `ip` tuple in the configuration and listens on the
