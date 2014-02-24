@@ -50,8 +50,8 @@ understood HTTP semantics.
 In addition to the extensive docs found on this Wiki, here are a few other resources to keep in mind when working with Webmachine:
 
 
-* Join the [[Webmachine Mailing
-  List|http://lists.therestfulway.com/mailman/listinfo/webmachine_lists.therestfulway.com]]
+* Join the [Webmachine Mailing
+  List](http://lists.therestfulway.com/mailman/listinfo/webmachine_lists.therestfulway.com)
   to keep an eye on the daily issues, discussions, and community happenings. 
 
 * Browse the [[Webmachine source code on GitHub|https://github.com/basho/webmachine]].
