@@ -33,7 +33,7 @@ be used.
 ### Socket options
 
 There are some optional options that may be specified in the
-configuration that are passed through to the web server to set ceratin
+configuration that are passed through to the web server to set certain
 socket options.
 
 The change the default size of the queue of pending connections, the
