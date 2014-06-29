@@ -152,7 +152,7 @@ The trace file is fairly straightforward, if you want to read it with `less`:
 * `{result, Module, Function, Result}`. indicates that the call to
   `Module:Function(Args)` returned Result .
 
-* `{not_expored, Module, Function, Args}`. indicates that
+* `{not_exported, Module, Function, Args}`. indicates that
   `Module:Function(Args)` would have been called, but it was not
   exported (or not defined) by the module
 
