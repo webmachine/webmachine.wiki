@@ -14,7 +14,7 @@ handler so no logging is enabled without explicit configuration.
 
 Webmachine comes with two built-in log handlers.
 
-### webmachine_log_handler
+### webmachine_access_log_handler
 
 Logs all webmachine access events.
 
