@@ -22,7 +22,7 @@ make
 ./start.sh
 ```
 
-Point your web browser at [[http://localhost:8000]] and take a look.
+Point your web browser at [[http://localhost:8080]] and take a look.
 
 ## Next Steps
 
