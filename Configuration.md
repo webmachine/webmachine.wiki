@@ -36,7 +36,7 @@ There are some optional options that may be specified in the
 configuration that are passed through to the web server to set certain
 socket options.
 
-The change the default size of the queue of pending connections, the
+To change the default size of the queue of pending connections, the
 `backlog` option may be set. The default value is 128.
 
 ```
