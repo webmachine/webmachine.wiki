@@ -1,6 +1,6 @@
 ## Install Erlang
 
-Make sure that you have a working Erlang/OTP release, see [Installing Erlang](http://docs.basho.com/riak/latest/tutorials/installation/Installing-Erlang/)
+Make sure that you have a working Erlang/OTP release, see [Installing Erlang](http://docs.basho.com/riak/latest/ops/building/installing/erlang/)
 for information on getting Erlang setup on your system.
 
 ## Get Webmachine
