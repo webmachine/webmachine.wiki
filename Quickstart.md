@@ -27,8 +27,8 @@ Point your web browser at [[http://localhost:8080]] and take a look.
 ## Next Steps
 
 * Define URI paths for the resource by adding more
-  [[dispatch|Dispatching]] terms in
-  `/tmp/mywebdemo/priv/dispatch.conf`; other frameworks refer to these
+  [[dispatch|Dispatching]] terms in `dispatch/0` of 
+  `/tmp/mywebdemo/src/mywebdemo_config.erl`; other frameworks refer to these
   as routes.
 
 * Change the [[resource's|Resource Functions]] behavior by modifying
