@@ -46,8 +46,8 @@ handle a matching request. It will have the args (which must be a
 list) passed to its =init= function before request handling begins.
 
 In the default directory structure for a new Webmachine application,
-the dispatch terms will be in =file:consult= form in
-=priv/dispatch.conf= under the application root.
+the dispatch terms will be in the =dispatch/0= function in
+=src/yourapplication_config.erl= under the application root.
 
 ** Examples
 
