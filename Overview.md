@@ -29,7 +29,7 @@ For most Webmachine applications, most of the functions are quite
 small and isolated. One of the nice effects of this is that a quick
 reading of a resource will give you an understanding of the
 application, its Web behavior, and the relationship between
-them. Since these functions are usually [[Referential Transparency]], Webmachine
+them. Since these functions are usually [[referentially transparent|Referential Transparency]], Webmachine
 applications can be quite easy to test. There's no need for mock
 objects, fake database connections, or any other wastes of time when
 you can write tests against each component of your application in
