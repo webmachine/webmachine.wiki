@@ -11,7 +11,7 @@ library:
 
 All Webmachine resources should define and export =init/1=, which will
 receive a configuration property list from the dispatcher as its argument
-for every request. This function should, if successful, return 
+for every request to that resource. This function should, if successful, return 
 `{ok, Context}`. `Context` is any term, and will be threaded through
 all of the other Webmachine resource functions. Alternately, the resource 
 can go into debugging mode by returning `{{trace, Dir}, Context}` -- see the
