@@ -21,7 +21,8 @@ string and the port number must be a valid integer.
 
 SSL can be enabled for a Webmachine instance by including an `ssl` tuple in the
 configuration. The configuration should specify a `certfile` and a `keyfile` to be
-be used.
+be used. The optional `cacertfile` can be specified to enable clients to validate
+the server certificate.
 
 ```
 {ssl, true},
