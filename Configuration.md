@@ -24,10 +24,12 @@ configuration. The configuration should specify a `certfile` and a `keyfile` to 
 be used.
 
 ```
-{ssl, [
-          {certfile, "./etc/cert.pem"},
-          {keyfile, "./etc/key.pem"}
-      ]},
+{ssl, true},
+{ssl_opts, [
+               {certfile, "/etc/ssl/cert.pem"},
+               {keyfile, "/etc/ssl/key.pem"},
+               {cacertfile, "/etc/ssl/ca_certs.pem"}
+           ]}
 ```
 
 ### Socket options
