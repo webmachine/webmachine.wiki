@@ -5,7 +5,7 @@ that to your application’s behavior.  For an overview of Webmachine,
 see the [[Webmachine Overview|Overview]]
 
 For source code and "quick start" instructions, see the
-[[Webmachine GitHub Repo|https://github.com/basho/webmachine]] and
+[[Webmachine GitHub Repo|https://github.com/webmachine/webmachine]] and
 associated README.
 
 To keep an eye on the daily issues, discussions, and community
@@ -43,6 +43,6 @@ In addition to the extensive docs found on this Wiki, here are a few other resou
   List](http://lists.therestfulway.com/mailman/listinfo/webmachine_lists.therestfulway.com)
   to keep an eye on the daily issues, discussions, and community happenings.
 
-* Browse the [[Webmachine source code on GitHub|https://github.com/basho/webmachine]].
+* Browse the [[Webmachine source code on GitHub|https://github.com/webmachine/webmachine]].
 
 * The #riak IRC room on irc.freenode.net is also packed with knowledgable Webmachine users.
