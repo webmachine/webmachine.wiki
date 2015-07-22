@@ -1,20 +1,20 @@
 ## Demo
 
-The [[demo|https://github.com/basho/webmachine/tree/master/demo]]
+The [[demo|https://github.com/webmachine/webmachine-demo]]
 application from the Webmachine repository provides two basic example
 resources:
 
-* [[webmachine_demo_fs_resource|https://github.com/basho/webmachine/blob/master/demo/src/webmachine_demo_fs_resource.erl]] - an example of a read/write filesystem server showing several interesting features and supporting GET, PUT, DELETE, and POST
-* [[webmachine_demo_resource|https://github.com/basho/webmachine/blob/master/demo/src/webmachine_demo_resource.erl]] - an example of a simple resource demonstrating content negotiation, basic auth, and some caching headers.
+* [[webmachine_demo_fs_resource|https://github.com/webmachine/webmachine-demo/blob/master/src/webmachine_demo_fs_resource.erl]] - an example of a read/write filesystem server showing several interesting features and supporting GET, PUT, DELETE, and POST
+* [[webmachine_demo_resource|https://github.com/webmachine/webmachine-demo/blob/master/src/webmachine_demo_resource.erl]] - an example of a simple resource demonstrating content negotiation, basic auth, and some caching headers.
 
 The rest of this page walks through the code responsible for the
-[[webmachine_demo_resource|https://github.com/basho/webmachine/blob/master/demo/src/webmachine_demo_resource.erl]].
+[[webmachine_demo_resource|https://github.com/webmachine/webmachine-demo/blob/master/src/webmachine_demo_resource.erl]].
 
 ## Path Dispatch
 
 Mapping a path to a resource requires updating the dispatch
 settings. In the demo application this is controlled in
-[[priv/dispatch.conf|https://github.com/basho/webmachine/blob/master/demo/priv/dispatch.conf]]:
+[[priv/dispatch.conf|https://github.com/webmachine/webmachine-demo/blob/master/priv/dispatch.conf]]:
 
 ```erlang
 %%-*- mode: erlang -*-
