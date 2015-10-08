@@ -130,7 +130,7 @@ _Default_ : `true`
 ### `is_authorized`
 
 ```erlang
--spec is_authorized(rd(), state()) -> {boolean() | string() | halt(), rd(), state()}.
+-spec is_authorized(rd(), state()) -> {true | string() | halt(), rd(), state()}.
 ```
 
 If this returns anything other than `true`, the response will be `401
