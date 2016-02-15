@@ -70,7 +70,7 @@ Webmachine logging when the application starts.
 ```erlang
 {webmachine, [
     {log_handlers, [
-        {webmachine_log_handler, ["log"]},
+        {webmachine_access_log_handler, ["log"]},
         {webmachine_perf_log_handler, ["log"]}
     ]}
 ]},
