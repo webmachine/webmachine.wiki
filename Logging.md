@@ -25,7 +25,7 @@ An example log entry is:
 ```
 
 This is a very similar output format to the access logging done by
-Apache `httpd` for anyone familiar with that common webserver.
+Apache `httpd` for anyone familiar with that common webserver. The access.log defaults to a configuration like httpd's `"%h %l %u %t \"%r\" %>s %b %{Referer}i %{User-agent}i"`
 
 A sequential description of the fields is listed below:
 
@@ -36,6 +36,7 @@ A sequential description of the fields is listed below:
 1. A string containing the HTTP request verb, the request path, the protocol and protocol version.
 1. The response status code
 1. The response size in bytes
+1. The value of the `Referer` header sent by the orginator of the request
 1. The value of the `User-Agent` header sent by the orginator of the request
 
 ### webmachine_perf_log_handler
