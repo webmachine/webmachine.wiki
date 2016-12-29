@@ -8,19 +8,12 @@ for information on getting Erlang setup on your system.
 Get the Webmachine code:
 
 ```bash
-git clone git://github.com/basho/webmachine
+git clone git://github.com/webmachine/webmachine
 ```
 
-## Create a Skeleton Resource
+## Create and use the rebar3 template
 
-Create, build, and start the skeleton resource:
-
-```bash
-./scripts/new_webmachine.sh mywebdemo /tmp
-cd /tmp/mywebdemo
-make
-./start.sh
-```
+See the README.md for how to fetch the [webmachine-rebar3-template](https://github.com/webmachine/webmachine-rebar3-template) rebar3 template, and then invoking it with the name `mywebdemo`. 
 
 Point your web browser at [[http://localhost:8080]] and take a look.
 
