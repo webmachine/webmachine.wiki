@@ -326,7 +326,7 @@ _Default_ : `[]`
 ### `charsets_provided`
 
 ```erlang
--spec content_types_accepted(rd(), state()) -> {no_charset | [{Charset::string(), Converter}], rd(), state()}
+-spec charsets_provided(rd(), state()) -> {no_charset | [{Charset::string(), Converter}], rd(), state()}
            when Converter :: fun((iodata()) -> iodata()).
 ```
 
