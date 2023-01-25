@@ -5,7 +5,24 @@ should help.
 
 ## Configuration Options
 
-### IP address and port number
+Configuration falls into two groups: items that apply to the entire Webmachine application, and those that apply to specific Webmachine/Mochiweb instances.
+
+### Instance-specific settings
+
+These configuration options are passed as arguments to the Webmachine supervisor process. Set them as `{Key, Value}` pairs in a `[Config]` list, and then add that list to the supervisor spec like so:
+
+```
+{wm_instance_1,
+    {webmachine_mochiweb, start, [Config]},
+        permanent, 5000, worker, dynamic}.
+```
+
+`wm_instance_1` serves as an identifier used by the erlang supervisor
+process. It may be changed. If using more than once instance of
+webmachine in an application, each instance must use a unique
+identifier.
+
+#### IP address and port number
 
 The Webmachine instance accepts connections on the IP address
 specified by the `ip` tuple in the configuration and listens on the
@@ -17,7 +34,7 @@ string and the port number must be a valid integer.
 {port, 8080},
 ```
 
-### SSL
+#### SSL
 
 SSL can be enabled for a Webmachine instance by including an `ssl` tuple in the
 configuration. The configuration should specify a `certfile` and a `keyfile` to be
@@ -33,7 +50,7 @@ the server certificate.
            ]}
 ```
 
-### Socket options
+#### Socket options
 
 There are some optional options that may be specified in the
 configuration that are passed through to the web server to set certain
@@ -54,7 +71,7 @@ default is `false`.
 {nodelay, true},
 ```
 
-### Dispatch groups
+#### Dispatch groups
 
 As of `1.10.0` it is possible to create dispatch groups in order to
 run multiple instances of `mochiweb` within a single Webmachine
@@ -70,7 +87,19 @@ specified by `dispatch_group` in the configuration.
 
 More information on dispatch rules is available [[here|Dispatching]].
 
-### Error handler
+### Application-level Configuration
+
+These configuration options must be set in the system config given to the Erlang VM at startup. If you're using the rebar3 template Webmachine project, you will have a file named `config/sys.config`. After your application's config, add a config for `'webmachine'`, and include a list of `{Key, Value}` pairs setting these options. For example, adding an error handler to a default "myapp" system config would look like this:
+
+```erlang
+[
+  {'myapp', [{web_ip, "0.0.0.0"},
+             {web_port, 8080}]},
+  {'webmachine', [{error_handler, my_custom_error_handler}]}
+].
+```
+
+#### Error handler
 
 Webmachine includes a default error handler module,
 `webmachine_error_handler`, but users may also implement their own. An
@@ -85,7 +114,7 @@ To enable a custom error handler specify the module as the value for the
 {error_handler, my_error_handler_mod},
 ```
 
-### URL rewriting
+#### URL rewriting
 
 As of `1.10.0`, Webmachine features the ability to rewrite incoming
 URLs and headers based on a set of rules. These rules can be defined
@@ -99,7 +128,7 @@ The rules module can be specified in the configuration as follows:
 {rewrite_module, my_rewrite_rules_mod},
 ```
 
-### Resource module option
+#### Resource module option
 
 When logging, Webmachine uses the value of the `resource_module`
 metadata to indicate which resource the log output pertains to. The
@@ -122,19 +151,3 @@ the Webmachine configuration:
 ```
 {resource_module_option, submodule},
 ```
-
-## Creating the supervisor spec
-
-Once the desired configuration options have been selected, the next step is to
-create a child spec to give to an erlang supervisor process. An example would be:
-
-```
-{wm_instance_1,
-    {webmachine_mochiweb, start, [Config]},
-        permanent, 5000, worker, dynamic}.
-```
-
-`wm_instance_1` serves as an identifier used by the erlang supervisor
-process. It may be changed. If using more than once instance of
-webmachine in an application, each instance must use a unique
-identifier.
