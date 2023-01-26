@@ -317,7 +317,7 @@ _Default_ : `[{"text/html", to_html}]`
 ```
 
 This is used similarly to `content_types_provided`, except that it is
-for incoming resource representations -- for example, PUT requests.
+for incoming resource representations -- PUT requests, and POST requests where `post_is_create` returns `true`.
 Handler functions usually want to use `wrq:req_body(ReqData)` to
 access the incoming request body.
 
