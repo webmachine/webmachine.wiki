@@ -28,7 +28,7 @@ A couple of nonstandard types are assumed here:
 
 | Type             | Description                                          |
 |------------------+------------------------------------------------------|
-| =string()=       | a =list()= with all elements in the ASCII range      |
+| =string()=       | a =list()= of bytes (integers 0-255)                 |
 | =rd()=           | opaque record, used as the input/output =ReqData=    |
 | =streambody()=   | A Webmachine [[streamed body format|Streamed Body]]                    |
 | =mochiheaders()= | a structure used in mochiweb for HTTP header storage |
