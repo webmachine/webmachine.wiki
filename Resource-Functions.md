@@ -243,7 +243,9 @@ _Default_ : `['GET', 'HEAD']`
 ```
 
 This is called when a DELETE request should be enacted, and should
-return `true` if the deletion succeeded.
+return `true` if the deletion succeeded, or that it will succeed (see next entry for `delete_completed`).
+
+Note that returning `false` from this function means that a problem was encountered deleting the resource, and a 500 response will be sent to the client.
 
 ### `delete_completed`
 
